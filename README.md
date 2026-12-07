@@ -1,8 +1,19 @@
-# How the candidate catalog changes the recovery of a missing classifier score
+# Two classifiers, identical label scores, different AUCs
 
-Reproducibility study by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026.
+On the published credit-g folds, ZeroR and a locally weighted decision stump both had accuracy 0.700 and Cohen's kappa 0. Their AUCs from six-decimal probabilities were 0.500000 and 0.759483. Recovering the missing AUC from those two label scores would require knowing which workflow produced them. [Four refits and archived predictions](study/refit_results.csv)
 
-A printed accuracy and Cohen’s kappa can match several archived classifier runs with different areas under the ROC curve (AUC). For a fixed report, adding candidates can only widen the compatible AUC range. The empirical question is how many reports lose a useful numerical bound. Across seven OpenML tasks, expanding the search from 384 to 1,536 candidates per task removed the ±0.01 guarantee for 318 of 1,110 initially covered reports at coarse rounding (28.65%) and 582 of 2,216 at finer rounding (26.26%). The 2,688 target reports stayed fixed. Four named classifiers were refitted on the published credit-g folds. Two had identical accuracy (0.700) and kappa (0), yet their six-decimal AUCs were 0.500000 and 0.759483. The catalog counts measure ambiguity within four retrieved pages per task. The refits show how that ambiguity arose for one pair of workflows.
+To measure how often that ambiguity mattered, the replay kept 2,688 reports fixed across seven OpenML tasks and expanded the candidate catalog from 384 to 1,536 runs per task.
+
+| Printed accuracy and kappa | Reports initially within the ±0.01 AUC bound | Lost the bound in the larger catalog |
+| --- | ---: | ---: |
+| Coarse rounding | 1,110 | 318 (28.65%) |
+| Finer rounding | 2,216 | 582 (26.26%) |
+
+The denominators count reports that met the bound before expansion. The catalog covers four retrieved pages per task. A report that still has a narrow range among those candidates could gain another match in a larger search. [Catalog counts by task](study/catalog_expansion.csv)
+
+Run `python study/check_expansion.py` to independently reconstruct the counts using exact arithmetic. The [study guide](study/README.md) also explains how to refit the credit-g workflows. The copper data and root-level program belong to the earlier materials example.
+
+Reproducibility study by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
