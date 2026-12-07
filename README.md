@@ -13,7 +13,7 @@ The denominators count reports that met the bound before expansion. The catalog 
 
 Run `python study/check_expansion.py` to independently reconstruct the counts using exact arithmetic. The [study guide](study/README.md) also explains how to refit the credit-g workflows. The copper data and root-level program belong to the earlier materials example.
 
-Reproducibility study by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
+Reproducibility study by Vedant Thaker. [Edition history](study/PREPARATION.md) · [Technical-report catalog](https://github.com/VEDANT1602/research-library/blob/main/CATALOG.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
